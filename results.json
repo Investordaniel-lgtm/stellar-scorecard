@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Demo fixed",
+    "network": "testnet",
+    "id": "CD7VLVDTVD34QWPXVO4J7YPC5GDZ7HYUMH2IZ4PML5AYD7IFRW2MBYT5",
+    "code": "cannot be replaced",
+    "admins": [],
+    "checkedAtLedger": 6423817,
+    "checkedAt": "2026-12-24T20:05:45.441Z"
+  },
+  {
+    "name": "Demo single key",
+    "network": "testnet",
+    "id": "CCAXM7J7FNUBM7S3JJQ47QYNQE2GOOQHIHLC3FIO637NIB7JHQGV4VAT",
+    "code": "CAN be replaced",
+    "admins": [
+      {
+        "role": "Admin",
+        "address": "GAZQFJYYGULPBJ5HTQLW6VWCLYDEV6GXXSE2LPPQ4GEOVK2IWN4XJNIR",
+        "control": "ONE key"
+      }
+    ],
+    "checkedAtLedger": 6423817,
+    "checkedAt": "2026-12-24T20:05:48.753Z"
+  },
+  {
+    "name": "Demo two keys",
+    "network": "testnet",
+    "id": "CDMLDYYKCS2FA3KZSGRRY4FDB4YREP4EP7DKYFCWGJO3VPNBAGL2FNGE",
+    "code": "CAN be replaced",
+    "admins": [
+      {
+        "role": "Admin",
+        "address": "GDD2NYWQKFR2GYIPJOKV2TFRHZBTB5MNCJDTJSGL6RJBKRXUBEUAI37R",
+        "control": "2 keys together"
+      }
+    ],
+    "checkedAtLedger": 6423818,
+    "checkedAt": "2026-12-24T20:05:50.425Z"
+  },
+  {
+    "name": "Blend emitter",
+    "network": "mainnet",
+    "id": "CCOQM6S7ICIUWA225O5PSJWUBEMXGFSSW2PQFO6FP4DQEKMS5DASRGRR",
+    "code": "cannot be replaced",
+    "admins": [],
+    "checkedAtLedger": 66170264,
+    "checkedAt": "2026-12-24T20:05:52.692Z"
+  },
+  {
+    "name": "Blend backstop v2",
+    "network": "mainnet",
+    "id": "CAQQR5SWBXKIGZKPBZDH3KM5GQ5GUTPKB7JAFCINLZBC5WXPJKRG3IM7",
+    "code": "cannot be replaced",
+    "admins": [],
+    "checkedAtLedger": 66170264,
+    "checkedAt": "2026-12-24T20:05:55.992Z"
+  },
+  {
+    "name": "Blend pool factory v2",
+    "network": "mainnet",
+    "id": "CDSYOAVXFY7SM5S64IZPPPYB4GVGGLMQVFREPSQQEZVIWXX5R23G4QSU",
+    "code": "cannot be replaced",
+    "admins": [],
+    "checkedAtLedger": 66170265,
+    "checkedAt": "2026-12-24T20:05:58.451Z"
+  },
+  {
+    "name": "Blend BLND:USDC pool",
+    "network": "mainnet",
+    "id": "CAS3FL6TLZKDGGSISDBWGGPXT3NRR4DYTZD7YOD3HMYO6LTJUVGRVEAM",
+    "code": "cannot be replaced",
+    "admins": [
+      {
+        "role": "Controller",
+        "address": "GABQT4DOTOJDRMQ6UIEH6I3JVYB4E33KZ7DHL4LGTI7PPJ36BZEQQ246",
+        "control": "locked (no usable keys)"
+      }
+    ],
+    "checkedAtLedger": 66170266,
+    "checkedAt": "2026-12-24T20:06:04.872Z"
+  },
+  {
+    "name": "BLND token",
+    "network": "mainnet",
+    "id": "CD25MNVTZDL4Y3XBCPCJXGXATV5WUHHOWMYFF4YBEGU5FCPGMYTVG5JY",
+    "code": "built-in token",
+    "admins": [
+      {
+        "role": "Admin",
+        "address": "CCOQM6S7ICIUWA225O5PSJWUBEMXGFSSW2PQFO6FP4DQEKMS5DASRGRR",
+        "control": "another contract"
+      }
+    ],
+    "checkedAtLedger": 66170266,
+    "checkedAt": "2026-12-24T20:06:06.323Z"
+  }
+]
