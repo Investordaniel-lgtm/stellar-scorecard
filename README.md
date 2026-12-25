@@ -26,7 +26,7 @@ It also reads an upgrade notice (`UpgradeDeadline` and `FutureWASM` in contract 
 ```
 Stellar RPC --> watch.mjs --> compare with saved state --> Telegram channel
                    ^
-          GitHub Actions (on a schedule or by hand)
+          GitHub Actions (started by a timer or by hand)
 ```
 
 An alert looks like this:
@@ -71,7 +71,7 @@ node --env-file=.env watch.mjs
 
 ### Run it on GitHub Actions
 
-`.github/workflows/watch.yml` asks GitHub to run the watcher every 15 minutes (GitHub may delay or skip scheduled runs). It can also be started by hand. In your copy, enable Actions and add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as repository secrets. What was last seen is saved in `ci-state.json`.
+`.github/workflows/watch.yml` runs the watcher on GitHub. It has a 15 minute schedule, but GitHub did not start any scheduled run for this repository while we tested, so the live channel is driven by a free timer ([cron-job.org](https://cron-job.org)) that starts the workflow every 15 minutes through the GitHub API. To copy that, give the timer a fine-grained token limited to your repository with Actions read and write, and send a `POST` to `https://api.github.com/repos/OWNER/REPO/actions/workflows/watch.yml/dispatches` with the body `{"ref":"main"}`. In your copy, enable Actions and add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` as repository secrets. What was last seen is saved in `ci-state.json`.
 
 ## See it catch a real change
 
@@ -109,6 +109,7 @@ Demo contract `CCAXM7J7FNUBM7S3JJQ47QYNQE2GOOQHIHLC3FIO637NIB7JHQGV4VAT`:
 - [Upload of version 2](https://stellar.expert/explorer/testnet/tx/b76b3a43a3c5bb1aa790a7b19947eabbd2e8741664cc30da9e0de6f16ed242b7)
 - [Upgrade to version 2](https://stellar.expert/explorer/testnet/tx/50ea249885bedc4c43fe81ced16f400b0445d30983bf329a7087a9fb028dd907)
 - [Switch back to version 1](https://stellar.expert/explorer/testnet/tx/b20ea3a58625a01aabf2b46d2c4a5a502c93127d39ac450b56823e03007d4356)
+- [Second signer added to the admin account](https://stellar.expert/explorer/testnet/tx/a5034356392b6ca4f97f4888736c41aeaca4c68880034ae379d66cdfb42eb05f) (the code did not change, and the channel was alerted)
 
 Other demo contracts are listed in `DEPLOYMENTS.md`.
 
@@ -120,7 +121,9 @@ Other demo contracts are listed in `DEPLOYMENTS.md`.
 | Detecting a code change | Tested with a real testnet upgrade |
 | Telegram alert from a GitHub Actions run | Tested, started by hand |
 | Upgrade announcement and cancellation | Tested with sample data only; no real pending upgrade seen yet |
-| Admin and signer change alerts | Tested with sample data |
+| Reading admins of mainnet contracts | Real |
+| Alert when a signer is added to an admin account | Tested with a real testnet change |
+| Alerts for a replaced admin or changed threshold | Tested with sample data only |
 | Demo contracts | Test contracts written for this project |
 
 ## Limits
