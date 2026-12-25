@@ -5,7 +5,23 @@
       "__constructor",
       "upgrade"
     ],
-    "pending": null
+    "pending": null,
+    "roles": {
+      "Admin": [
+        "GAZQFJYYGULPBJ5HTQLW6VWCLYDEV6GXXSE2LPPQ4GEOVK2IWN4XJNIR"
+      ]
+    },
+    "signers": {
+      "GAZQFJYYGULPBJ5HTQLW6VWCLYDEV6GXXSE2LPPQ4GEOVK2IWN4XJNIR": {
+        "signers": [
+          {
+            "key": "GAZQFJYYGULPBJ5HTQLW6VWCLYDEV6GXXSE2LPPQ4GEOVK2IWN4XJNIR",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      }
+    }
   },
   "CBQDHNBFBZYE4MKPWBSJOPIYLW4SFSXAXUTSXJN76GNKYVYPCKWC6QUK": {
     "hash": "b369fb31aea78d4bae7678405b1b46fe6349ea1b9997cf643fb23ffe72865442",
@@ -89,7 +105,106 @@
       "version",
       "withdraw"
     ],
-    "pending": null
+    "pending": null,
+    "roles": {
+      "Admin": [
+        "GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS"
+      ],
+      "EmPauseAdmins": [
+        "GA6MVTGQDCJPP27IAMG6PSDTWOJYTD3NUTLR2W54ADBCBY7OID5YUDSI"
+      ],
+      "EmergencyAdmin": [
+        "GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM"
+      ],
+      "FutureEmergencyAdmin": [
+        "GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM"
+      ],
+      "OperationsAdmin": [
+        "GBVQPX2LQ55HLRMLIWBEYVVQL3SZ5RFPRKYLRSLZU4XRIWAXW2KQIMMD"
+      ],
+      "Operator": [
+        "GCXYKA3BM574WC6TWESEDUGUJTNQ5SVCFMHWLQ634H5FTE7FYPV3JH3X"
+      ],
+      "PauseAdmin": [
+        "GA6MA665XVKHTQUZVSMUKUPGT7OREJNCLAZ5ZEH5CXPKYTWFJKZ3YSEK"
+      ],
+      "SystemFeeAdmin": [
+        "GB57YDVGLL2BAVOXHPXYCZR77J4MLPLMGJKFMTUKMHFI2AEGS4SGGW7N"
+      ]
+    },
+    "signers": {
+      "GA6MA665XVKHTQUZVSMUKUPGT7OREJNCLAZ5ZEH5CXPKYTWFJKZ3YSEK": {
+        "signers": [
+          {
+            "key": "GA6MA665XVKHTQUZVSMUKUPGT7OREJNCLAZ5ZEH5CXPKYTWFJKZ3YSEK",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      },
+      "GA6MVTGQDCJPP27IAMG6PSDTWOJYTD3NUTLR2W54ADBCBY7OID5YUDSI": {
+        "signers": [
+          {
+            "key": "GA6MVTGQDCJPP27IAMG6PSDTWOJYTD3NUTLR2W54ADBCBY7OID5YUDSI",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      },
+      "GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS": {
+        "signers": [
+          {
+            "key": "GA2YKNLNRAMQ6WXF6D2PD6FKTHFADDYFLJ5N3QGSYG752YFSCGV4I5N7",
+            "weight": 1
+          },
+          {
+            "key": "GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS",
+            "weight": 1
+          },
+          {
+            "key": "GDDILLHDLKEB4A7NASCSAJ65V3XAIIEZQK5I6MAJQ3FTVYQYFQGBHXJH",
+            "weight": 1
+          }
+        ],
+        "needed": 2
+      },
+      "GB57YDVGLL2BAVOXHPXYCZR77J4MLPLMGJKFMTUKMHFI2AEGS4SGGW7N": {
+        "signers": [
+          {
+            "key": "GB57YDVGLL2BAVOXHPXYCZR77J4MLPLMGJKFMTUKMHFI2AEGS4SGGW7N",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      },
+      "GBVQPX2LQ55HLRMLIWBEYVVQL3SZ5RFPRKYLRSLZU4XRIWAXW2KQIMMD": {
+        "signers": [
+          {
+            "key": "GBVQPX2LQ55HLRMLIWBEYVVQL3SZ5RFPRKYLRSLZU4XRIWAXW2KQIMMD",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      },
+      "GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM": {
+        "signers": [
+          {
+            "key": "GCGZ6E5RBUKLNB4VZ5RC65C4QMBSBJ3COVRRJCWAMCXJC36LB7YYWEKM",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      },
+      "GCXYKA3BM574WC6TWESEDUGUJTNQ5SVCFMHWLQ634H5FTE7FYPV3JH3X": {
+        "signers": [
+          {
+            "key": "GCXYKA3BM574WC6TWESEDUGUJTNQ5SVCFMHWLQ634H5FTE7FYPV3JH3X",
+            "weight": 1
+          }
+        ],
+        "needed": 0
+      }
+    }
   },
   "CAJJZSGMMM3PD7N33TAPHGBUGTB43OC73HVIK2L2G6BNGGGYOSSYBXBD": {
     "hash": "a41fc53d6753b6c04eb15b021c55052366a4c8e0e21bc72700f461264ec1350e",
@@ -122,7 +237,18 @@
       "update_pool",
       "update_status"
     ],
-    "pending": null
+    "pending": null,
+    "roles": {
+      "Admin": [
+        "GAX2VVWVHU5YQY5J3NJBXKHI3FFKZN54BE6GRJCWSIKSBZTQWJJNJMPC"
+      ]
+    },
+    "signers": {
+      "GAX2VVWVHU5YQY5J3NJBXKHI3FFKZN54BE6GRJCWSIKSBZTQWJJNJMPC": {
+        "signers": [],
+        "needed": 0
+      }
+    }
   },
   "CAG5LRYQ5JVEUI5TEID72EYOVX44TTUJT5BQR2J6J77FH65PCCFAJDDH": {
     "hash": "4c3db3ebd2d6a2ab23de1f622eaabb39501539b4611b68622ec4e47f76c4ba07",
@@ -148,6 +274,8 @@
       "swap_exact_tokens_for_tokens",
       "swap_tokens_for_exact_tokens"
     ],
-    "pending": null
+    "pending": null,
+    "roles": {},
+    "signers": {}
   }
 }
