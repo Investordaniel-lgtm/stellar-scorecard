@@ -1,0 +1,43 @@
+// Watch contracts and say what changed since the last run. Read-only.
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+import { rpc, contract, scValToNative } from "@stellar/stellar-sdk";
+import { messages, pendingUpgrade } from "./src/changes.mjs";
+
+const RPC = {
+  mainnet: "https://mainnet.sorobanrpc.com",
+  testnet: "https://soroban-testnet.stellar.org",
+};
+
+async function look({ network, id }) {
+  const server = new rpc.Server(RPC[network]);
+  const wasm = await server.getContractWasmByContractId(id);
+  const instance = await server.getContractInstance(id);
+  const entries = (instance.storage ?? []).map((e) => ({
+    key: scValToNative(e.key),
+    value: scValToNative(e.val),
+  }));
+  return {
+    hash: createHash("sha256").update(wasm).digest("hex"),
+    functions: contract.Spec.fromWasm(wasm).funcs().map((f) => f.name.toString()).sort(),
+    pending: pendingUpgrade(entries),
+  };
+}
+
+const list = JSON.parse(await readFile("watchlist.json", "utf8"));
+const state = await readFile("state.json", "utf8").then(JSON.parse).catch(() => ({}));
+
+for (const c of list) {
+  try {
+    const before = state[c.id];
+    const after = await look(c);
+    const news = messages(before, after, Math.floor(Date.now() / 1000));
+    const head = before ? (news.length ? "" : "no change") : `first look, ${after.functions.length} functions`;
+    console.log(`${c.name}: ${head}`);
+    for (const line of news) console.log(`  ${line}`);
+    state[c.id] = after;
+  } catch (e) {
+    console.log(`${c.name}: FAILED: ${e.message ?? e}`);
+  }
+}
+await writeFile("state.json", JSON.stringify(state, null, 2));
