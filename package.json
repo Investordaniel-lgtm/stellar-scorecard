@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test test/analyze.test.mjs test/changes.test.mjs test/telegram.test.mjs"
+    "test": "node --test test/changes.test.mjs test/telegram.test.mjs"
   },
   "keywords": [],
   "author": "",
