@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { rpc, contract, scValToNative } from "@stellar/stellar-sdk";
 import { messages, pendingUpgrade } from "./src/changes.mjs";
+import { formatAlert, sendTelegram } from "./src/telegram.mjs";
 
 const RPC = {
   mainnet: "https://mainnet.sorobanrpc.com",
@@ -24,6 +25,17 @@ async function look({ network, id }) {
   };
 }
 
+const telegram = { token: process.env.TELEGRAM_BOT_TOKEN, chatId: process.env.TELEGRAM_CHAT_ID };
+const enabled = Boolean(telegram.token && telegram.chatId);
+console.log(`Telegram alerts: ${enabled ? "on" : "off"}`);
+
+if (process.argv.includes("--test")) {
+  if (!enabled) throw new Error("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env");
+  await sendTelegram("Test message from the contract watcher.", telegram);
+  console.log("Test message sent");
+  process.exit(0);
+}
+
 const list = JSON.parse(await readFile("watchlist.json", "utf8"));
 const state = await readFile("state.json", "utf8").then(JSON.parse).catch(() => ({}));
 
@@ -35,6 +47,8 @@ for (const c of list) {
     const head = before ? (news.length ? "" : "no change") : `first look, ${after.functions.length} functions`;
     console.log(`${c.name}: ${head}`);
     for (const line of news) console.log(`  ${line}`);
+    // Remember the new state only after the alert went out, so a failure retries.
+    if (news.length && enabled) await sendTelegram(formatAlert(c, news), telegram);
     state[c.id] = after;
   } catch (e) {
     console.log(`${c.name}: FAILED: ${e.message ?? e}`);
