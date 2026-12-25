@@ -1,8 +1,10 @@
 {
   "CCAXM7J7FNUBM7S3JJQ47QYNQE2GOOQHIHLC3FIO637NIB7JHQGV4VAT": {
-    "hash": "ed51f7091378f13cae3e88adc6be02927d6c791231c7d5e0a11a4175b8a8e85d",
+    "hash": "fe6b78d6f059fc8d5930c639351bff454db5e7fe10e117d2be2e3fe7e7ffc8a0",
     "functions": [
       "__constructor",
+      "is_paused",
+      "set_paused",
       "upgrade"
     ],
     "pending": null
