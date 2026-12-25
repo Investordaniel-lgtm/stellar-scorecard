@@ -29,6 +29,8 @@ const telegram = { token: process.env.TELEGRAM_BOT_TOKEN, chatId: process.env.TE
 const enabled = Boolean(telegram.token && telegram.chatId);
 console.log(`Telegram alerts: ${enabled ? "on" : "off"}`);
 
+if (process.env.GITHUB_ACTIONS && !enabled) throw new Error("Telegram secrets missing: add TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID");
+
 if (process.argv.includes("--test")) {
   if (!enabled) throw new Error("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env");
   await sendTelegram("Test message from the contract watcher.", telegram);
