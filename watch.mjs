@@ -36,8 +36,9 @@ if (process.argv.includes("--test")) {
   process.exit(0);
 }
 
+const STATE = process.env.STATE_FILE ?? "state.json";
 const list = JSON.parse(await readFile("watchlist.json", "utf8"));
-const state = await readFile("state.json", "utf8").then(JSON.parse).catch(() => ({}));
+const state = await readFile(STATE, "utf8").then(JSON.parse).catch(() => ({}));
 
 for (const c of list) {
   try {
@@ -51,7 +52,8 @@ for (const c of list) {
     if (news.length && enabled) await sendTelegram(formatAlert(c, news), telegram);
     state[c.id] = after;
   } catch (e) {
+    process.exitCode = 1;
     console.log(`${c.name}: FAILED: ${e.message ?? e}`);
   }
 }
-await writeFile("state.json", JSON.stringify(state, null, 2));
+await writeFile(STATE, JSON.stringify(state, null, 2));
