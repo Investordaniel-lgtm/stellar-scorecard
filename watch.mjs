@@ -4,6 +4,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { rpc, contract, scValToNative } from "@stellar/stellar-sdk";
 import { messages, pendingUpgrade } from "./src/changes.mjs";
 import { formatAlert, sendTelegram } from "./src/telegram.mjs";
+import { adminRoles, readSigners, adminMessages } from "./src/admin.mjs";
 
 const RPC = {
   mainnet: "https://mainnet.sorobanrpc.com",
@@ -18,10 +19,17 @@ async function look({ network, id }) {
     key: scValToNative(e.key),
     value: scValToNative(e.val),
   }));
+  const roles = adminRoles(entries);
+  const signers = {};
+  for (const address of [...new Set(Object.values(roles).flat())].sort()) {
+    if (address.startsWith("G")) signers[address] = await readSigners(network, address);
+  }
   return {
     hash: createHash("sha256").update(wasm).digest("hex"),
     functions: contract.Spec.fromWasm(wasm).funcs().map((f) => f.name.toString()).sort(),
     pending: pendingUpgrade(entries),
+    roles,
+    signers,
   };
 }
 
@@ -46,9 +54,10 @@ for (const c of list) {
   try {
     const before = state[c.id];
     const after = await look(c);
-    const news = messages(before, after, Math.floor(Date.now() / 1000));
+    const news = [...messages(before, after, Math.floor(Date.now() / 1000)), ...adminMessages(before, after)];
     const head = before ? (news.length ? "" : "no change") : `first look, ${after.functions.length} functions`;
     console.log(`${c.name}: ${head}`);
+    if (!before?.roles) console.log(`  now tracking ${Object.keys(after.roles).length} admin roles`);
     for (const line of news) console.log(`  ${line}`);
     // Remember the new state only after the alert went out, so a failure retries.
     if (news.length && enabled) await sendTelegram(formatAlert(c, news), telegram);

@@ -16,6 +16,11 @@ For each contract in `watchlist.json`, the watcher:
 2. compares it with what it saw last time,
 3. if it changed, lists the functions added and removed and posts an alert to Telegram.
 
+It also alerts when **who is in control** changes, even if the code does not:
+
+- an admin, operator or owner address stored by the contract is replaced, added or removed,
+- a signer, signer weight or the medium signature threshold changes on an admin account.
+
 It also reads an upgrade notice (`UpgradeDeadline` and `FutureWASM` in contract storage, a pattern used by Aquarius) so it can announce an upgrade before it is applied.
 
 ```
@@ -88,6 +93,15 @@ node watch.mjs
 
 It should report `set_paused` and `is_paused` as added.
 
+To see a control change, add a second signer to your admin account and run the watcher again:
+
+```
+stellar keys generate backup --network testnet
+stellar keys address backup
+stellar tx new set-options --source me --network testnet --signer ADDRESS_FROM_ABOVE --signer-weight 1
+node watch.mjs
+```
+
 ## Evidence on testnet
 
 Demo contract `CCAXM7J7FNUBM7S3JJQ47QYNQE2GOOQHIHLC3FIO637NIB7JHQGV4VAT`:
@@ -106,19 +120,21 @@ Other demo contracts are listed in `DEPLOYMENTS.md`.
 | Detecting a code change | Tested with a real testnet upgrade |
 | Telegram alert from a GitHub Actions run | Tested, started by hand |
 | Upgrade announcement and cancellation | Tested with sample data only; no real pending upgrade seen yet |
+| Admin and signer change alerts | Tested with sample data |
 | Demo contracts | Test contracts written for this project |
 
 ## Limits
 
 - Only contracts in `watchlist.json` are watched. Users cannot yet add their own through Telegram.
 - A change is seen at the next run, not instantly.
+- Admins are found by name in the contract's instance storage. Roles kept elsewhere are missed, and some contracts (such as the Soroswap router) store no admin there.
 - A contract that does not announce upgrades is reported only after its code has changed.
 - Risk notes come from function names. They are not a security audit.
-- The watcher compares code, so a change of admin or settings without new code is not reported.
+- Other setting changes, such as fees or limits, are not reported.
 
 ## Next
 
-Let users subscribe to the contracts they care about, watch admin changes, and support other projects' upgrade notices.
+Let users subscribe to the contracts they care about and support other projects' upgrade notices.
 
 ## Author
 
