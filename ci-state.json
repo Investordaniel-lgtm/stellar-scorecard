@@ -105,7 +105,10 @@
       "version",
       "withdraw"
     ],
-    "pending": null,
+    "pending": {
+      "deadline": 1798792476,
+      "wasmHash": "279e70c6e54208ba7b0825d0f3658dda5488a1d606133d7caa2178d146b42993"
+    },
     "roles": {
       "Admin": [
         "GAV5FBMKD2ZF4X2MGWDNQYUP7KFL7MRM6HZBY7HKQLB4BRHSCCX5J6VS"
